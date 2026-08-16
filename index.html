@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luyện tập Tiếng Anh Lớp 6</title>
+<style>
+  :root{
+    --bg:#f7f8fb;
+    --card:#ffffff;
+    --ink:#1f2430;
+    --sub:#5b6270;
+    --line:#e4e6ec;
+    --brand:#3d5af1;
+    --brand-ink:#ffffff;
+    --good:#1c8a5a;
+    --good-bg:#e8f7ef;
+    --bad:#c53d43;
+    --bad-bg:#fdecec;
+    --chip:#eef1fb;
+    --chip-ink:#334;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    padding:32px 16px 80px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{margin-bottom:28px;}
+  h1{font-size:1.6rem;margin:0 0 6px;}
+  header p{color:var(--sub);margin:0;font-size:0.95rem;}
+  .progress-bar{
+    height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:16px;
+  }
+  .progress-fill{height:100%;background:var(--brand);width:0%;transition:width .3s ease;}
+  .progress-label{font-size:0.82rem;color:var(--sub);margin-top:6px;}
+  .stu-info{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 20px;
+    margin-top:18px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px 20px;
+  }
+  .stu-info label{
+    font-size:0.85rem;
+    color:var(--sub);
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    flex:1 1 160px;
+  }
+  .stu-info input{
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    padding:8px 10px;
+    font-size:0.92rem;
+    font-family:inherit;
+    color:var(--ink);
+    outline:none;
+  }
+  .stu-info input:focus{border-color:var(--brand);}
+  .stu-info input.required-missing{border-color:var(--bad);}
+  section.section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 22px 24px;
+    margin-bottom:22px;
+  }
+  section.section h2{
+    font-size:1.08rem;margin:0 0 4px;
+  }
+  section.section .desc{color:var(--sub);font-size:0.9rem;margin:0 0 18px;}
+  .q{
+    border-top:1px solid var(--line);
+    padding:16px 0;
+  }
+  .q:first-of-type{border-top:none;padding-top:4px;}
+  .q .qtext{font-size:0.98rem;margin-bottom:10px;}
+  .qtext b{color:var(--brand);}
+  input.blank{
+    border:none;
+    border-bottom:2px solid var(--brand);
+    background:transparent;
+    font-size:0.98rem;
+    font-family:inherit;
+    padding:2px 4px;
+    width:130px;
+    color:var(--ink);
+    outline:none;
+  }
+  input.blank:focus{border-bottom-color:#1f3fd6;}
+  .mc-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+  .mc-btn{
+    border:1.5px solid var(--line);
+    background:var(--card);
+    color:var(--ink);
+    padding:8px 14px;
+    border-radius:10px;
+    font-size:0.92rem;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .mc-btn:hover{border-color:var(--brand);}
+  .mc-btn.selected{border-color:var(--brand);background:#eef1ff;font-weight:600;}
+  .mc-btn.correct{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600;}
+  .mc-btn.incorrect{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);font-weight:600;}
+  .order-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:20px;margin-bottom:10px;}
+  .order-answer{
+    min-height:44px;
+    border:1.5px dashed var(--line);
+    border-radius:10px;
+    padding:8px;
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-bottom:10px;
+    background:#fbfbfd;
+  }
+  .chip{
+    background:var(--chip);
+    color:var(--chip-ink);
+    border:1px solid var(--line);
+    padding:7px 12px;
+    border-radius:8px;
+    font-size:0.9rem;
+    cursor:pointer;
+    user-select:none;
+  }
+  .chip:hover{border-color:var(--brand);}
+  .order-answer .chip{background:#eef1ff;border-color:var(--brand);}
+  .undo-btn{
+    background:none;border:none;color:var(--sub);font-size:0.82rem;cursor:pointer;
+    text-decoration:underline;padding:0;
+  }
+  .feedback{
+    margin-top:8px;
+    font-size:0.88rem;
+    padding:8px 12px;
+    border-radius:8px;
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.good{background:var(--good-bg);color:var(--good);}
+  .feedback.bad{background:var(--bad-bg);color:var(--bad);}
+  .btn-row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;}
+  button.primary{
+    background:var(--brand);color:var(--brand-ink);border:none;
+    padding:12px 22px;border-radius:10px;font-size:0.95rem;font-weight:600;
+    cursor:pointer;
+  }
+  button.primary:hover{background:#2c46d6;}
+  button.primary:disabled{opacity:.6;cursor:not-allowed;}
+  button.secondary{
+    background:var(--card);color:var(--ink);border:1.5px solid var(--line);
+    padding:12px 22px;border-radius:10px;font-size:0.95rem;font-weight:600;cursor:pointer;
+  }
+  button.secondary:hover{border-color:var(--brand);}
+  #score-panel{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    text-align:center;
+    display:none;
+  }
+  #score-panel.show{display:block;}
+  #score-panel .big{font-size:2.2rem;font-weight:700;color:var(--brand);margin:6px 0;}
+  #score-panel .msg{color:var(--sub);font-size:0.95rem;}
+  #send-status{margin-top:10px;font-size:0.85rem;font-weight:600;}
+  #send-status.ok{color:var(--good);}
+  #send-status.pending{color:var(--sub);}
+  #send-status.err{color:var(--bad);}
+  .tag{
+    display:inline-block;font-size:0.72rem;font-weight:700;letter-spacing:.03em;
+    text-transform:uppercase;color:var(--brand);background:#eef1ff;
+    padding:3px 9px;border-radius:99px;margin-bottom:8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Luyện tập Tiếng Anh Lớp 6</h1>
+    <p>5 dạng bài tập tập trung vào những lỗi thường gặp: chia động từ thì hiện tại đơn, động từ tận cùng bằng "y", chủ ngữ số ít/số nhiều, sắp xếp câu (S + V + O), và vị trí tính từ trước danh từ.</p>
+    <div class="stu-info">
+      <label>Trường
+        <input type="text" id="stuSchool" placeholder="Tên trường">
+      </label>
+      <label>Lớp
+        <input type="text" id="stuClass" placeholder="VD: 6A1">
+      </label>
+      <label>Họ và tên
+        <input type="text" id="stuName" placeholder="Họ và tên học sinh">
+      </label>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">Đã trả lời: 0/40</div>
+  </header>
+  <!-- SECTION 1 -->
+  <section class="section" id="sec1">
+    <span class="tag">Phần 1</span>
+    <h2>Chia động từ thì hiện tại đơn (thêm s / es)</h2>
+    <p class="desc">Điền dạng đúng của động từ trong ngoặc.</p>
+    <div id="s1-questions"></div>
+  </section>
+  <!-- SECTION 2 -->
+  <section class="section" id="sec2">
+    <span class="tag">Phần 2</span>
+    <h2>Động từ tận cùng bằng "y"</h2>
+    <p class="desc">Phụ âm + y → đổi y thành ies. Nguyên âm + y → chỉ thêm s.</p>
+    <div id="s2-questions"></div>
+  </section>
+  <!-- SECTION 3 -->
+  <section class="section" id="sec3">
+    <span class="tag">Phần 3</span>
+    <h2>Xác định chủ ngữ số ít / số nhiều</h2>
+    <p class="desc">Chọn dạng động từ đúng với chủ ngữ.</p>
+    <div id="s3-questions"></div>
+  </section>
+  <!-- SECTION 4 -->
+  <section class="section" id="sec4">
+    <span class="tag">Phần 4</span>
+    <h2>Sắp xếp câu theo công thức S + V + O</h2>
+    <p class="desc">Bấm vào các từ theo đúng thứ tự để tạo thành câu hoàn chỉnh.</p>
+    <div id="s4-questions"></div>
+  </section>
+  <!-- SECTION 5 -->
+  <section class="section" id="sec5">
+    <span class="tag">Phần 5</span>
+    <h2>Vị trí tính từ đứng trước danh từ</h2>
+    <p class="desc">Chọn cụm từ đúng thứ tự (tính từ luôn đứng trước danh từ).</p>
+    <div id="s5-questions"></div>
+  </section>
+  <div class="btn-row">
+    <button class="primary" id="check-all-btn">Nộp bài &amp; Kiểm tra toàn bộ</button>
+    <button class="secondary" id="reset-btn">Làm lại từ đầu</button>
+  </div>
+  <div id="score-panel">
+    <div class="msg">Kết quả của bạn</div>
+    <div class="big" id="score-big">0/40</div>
+    <div class="msg" id="score-msg"></div>
+    <div id="send-status"></div>
+  </div>
+</div>
+<script>
+// ---------- CONFIG (hạ tầng dùng chung GS6/GS7/GS8/GS9/GS11 — không đổi SCRIPT_URL) ----------
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby08od-VjK63bcLdiXGBgjz9imiBImjbBBKmjHqN1AnzfpBhEjFyItSniMfbPKm9TA/exec";
+const CLASS_LABEL = "GS6";
+const TEST_NAME = "Ôn tập Ngữ pháp: Hiện tại đơn, Trật tự câu & Vị trí tính từ";
+
+// ---------- DATA ----------
+const section1 = [
+  {sentence:["She", "___", "(go) to school every day."], answer:"goes"},
+  {sentence:["My brother", "___", "(watch) TV every night."], answer:"watches"},
+  {sentence:["The cat", "___", "(catch) mice."], answer:"catches"},
+  {sentence:["He", "___", "(wash) his car on Sundays."], answer:"washes"},
+  {sentence:["It", "___", "(rain) a lot in July."], answer:"rains"},
+  {sentence:["They", "___", "(play) football after school."], answer:"play"},
+  {sentence:["My mother", "___", "(cook) dinner every evening."], answer:"cooks"},
+  {sentence:["The bus", "___", "(pass) my house at 7 a.m."], answer:"passes"},
+];
+const section2 = [
+  {sentence:["She", "___", "(study) English every day."], answer:"studies"},
+  {sentence:["He", "___", "(play) tennis on weekends."], answer:"plays"},
+  {sentence:["The baby", "___", "(cry) at night."], answer:"cries"},
+  {sentence:["My father", "___", "(buy) vegetables at the market."], answer:"buys"},
+  {sentence:["She", "___", "(try) to finish her homework."], answer:"tries"},
+  {sentence:["He", "___", "(enjoy) reading books."], answer:"enjoys"},
+  {sentence:["The teacher", "___", "(carry) many books."], answer:"carries"},
+  {sentence:["My sister", "___", "(say) hello to everyone."], answer:"says"},
+];
+const section3 = [
+  {prompt:"My parents ___ in a hospital.", options:["work","works"], answer:"work"},
+  {prompt:"The students ___ their homework carefully.", options:["do","does"], answer:"do"},
+  {prompt:"Lan and Mai ___ music.", options:["like","likes"], answer:"like"},
+  {prompt:"My dog ___ fast.", options:["run","runs"], answer:"runs"},
+  {prompt:"Everyone in my class ___ English.", options:["love","loves"], answer:"loves"},
+  {prompt:"The children ___ in the park.", options:["play","plays"], answer:"play"},
+  {prompt:"My best friend ___ near my house.", options:["live","lives"], answer:"lives"},
+  {prompt:"Those books ___ to Nam.", options:["belong","belongs"], answer:"belong"},
+];
+const section4 = [
+  {words:["She","goes","to school","every day"], answer:"She goes to school every day"},
+  {words:["My brother","reads","a book","every night"], answer:"My brother reads a book every night"},
+  {words:["I","like","cats"], answer:"I like cats"},
+  {words:["He","plays","football","on Sundays"], answer:"He plays football on Sundays"},
+  {words:["She","does","her homework","carefully"], answer:"She does her homework carefully"},
+  {words:["They","have","a nice house"], answer:"They have a nice house"},
+  {words:["We","watch","TV","in the evening"], answer:"We watch TV in the evening"},
+  {words:["My sister","eats","an apple","every morning"], answer:"My sister eats an apple every morning"},
+];
+const section5 = [
+  {options:["a beautiful house","a house beautiful"], answer:"a beautiful house"},
+  {options:["car red","a red car"], answer:"a red car"},
+  {options:["an interesting book","a book interesting"], answer:"an interesting book"},
+  {options:["small dog a","a small dog"], answer:"a small dog"},
+  {options:["delicious food","food delicious"], answer:"delicious food"},
+  {options:["tall a boy","a tall boy"], answer:"a tall boy"},
+  {options:["happy a family","a happy family"], answer:"a happy family"},
+  {options:["old an man","an old man"], answer:"an old man"},
+];
+// ---------- STATE ----------
+const state = {
+  s1: Array(section1.length).fill(null),
+  s2: Array(section2.length).fill(null),
+  s3: Array(section3.length).fill(null),
+  s4: Array(section4.length).fill(null),
+  s5: Array(section5.length).fill(null),
+};
+function totalAnswered(){
+  let n = 0;
+  Object.values(state).forEach(arr => arr.forEach(v => { if(v !== null && v !== "") n++; }));
+  return n;
+}
+function updateProgress(){
+  const total = 40;
+  const answered = totalAnswered();
+  document.getElementById('progress-fill').style.width = (answered/total*100) + '%';
+  document.getElementById('progress-label').textContent = `Đã trả lời: ${answered}/${total}`;
+}
+// ---------- RENDER SECTION 1 & 2 (fill-in-blank) ----------
+function renderFillIn(containerId, data, stateKey){
+  const container = document.getElementById(containerId);
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'q';
+    const label = document.createElement('div');
+    label.className = 'qtext';
+    label.innerHTML = `${i+1}. ${item.sentence[0]} <input type="text" class="blank" data-idx="${i}" autocomplete="off"> ${item.sentence[2]}`;
+    div.appendChild(label);
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    fb.id = `${stateKey}-fb-${i}`;
+    div.appendChild(fb);
+    container.appendChild(div);
+    const input = label.querySelector('input');
+    input.addEventListener('input', () => {
+      state[stateKey][i] = input.value.trim();
+      updateProgress();
+    });
+  });
+}
+renderFillIn('s1-questions', section1, 's1');
+renderFillIn('s2-questions', section2, 's2');
+function checkFillIn(data, stateKey){
+  let correctCount = 0;
+  data.forEach((item, i) => {
+    const input = document.querySelector(`#${stateKey}-questions .blank[data-idx="${i}"]`);
+    const fb = document.getElementById(`${stateKey}-fb-${i}`);
+    const val = (input.value || "").trim().toLowerCase();
+    const correct = val === item.answer.toLowerCase();
+    if(correct) correctCount++;
+    fb.className = 'feedback show ' + (correct ? 'good' : 'bad');
+    fb.textContent = correct ? '✓ Chính xác!' : `✗ Chưa đúng. Đáp án: "${item.answer}"`;
+    input.style.borderBottomColor = correct ? '#1c8a5a' : '#c53d43';
+  });
+  return correctCount;
+}
+// ---------- RENDER SECTION 3 (multiple choice) ----------
+function renderMC(containerId, data, stateKey){
+  const container = document.getElementById(containerId);
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'q';
+    const label = document.createElement('div');
+    label.className = 'qtext';
+    label.textContent = `${i+1}. ${item.prompt}`;
+    div.appendChild(label);
+    const optWrap = document.createElement('div');
+    optWrap.className = 'mc-options';
+    item.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'mc-btn';
+      btn.textContent = opt;
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        optWrap.querySelectorAll('.mc-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state[stateKey][i] = opt;
+        updateProgress();
+      });
+      optWrap.appendChild(btn);
+    });
+    div.appendChild(optWrap);
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    fb.id = `${stateKey}-fb-${i}`;
+    div.appendChild(fb);
+    container.appendChild(div);
+  });
+}
+renderMC('s3-questions', section3, 's3');
+renderMC('s5-questions', section5.map(s => ({prompt:'', options:s.options})), 's5');
+// fix numbering text removal for section5 (no prompt text needed)
+document.querySelectorAll('#s5-questions .qtext').forEach((el, i) => {
+  el.textContent = `${i+1}. Chọn cụm từ đúng:`;
+});
+function checkMC(data, stateKey){
+  let correctCount = 0;
+  data.forEach((item, i) => {
+    const optWrap = document.querySelectorAll(`#${stateKey}-questions .q`)[i].querySelector('.mc-options');
+    const fb = document.getElementById(`${stateKey}-fb-${i}`);
+    const selected = state[stateKey][i];
+    const correct = selected === item.answer;
+    if(correct) correctCount++;
+    optWrap.querySelectorAll('.mc-btn').forEach(b => {
+      b.classList.remove('correct','incorrect');
+      if(b.textContent === item.answer) b.classList.add('correct');
+      else if(b.textContent === selected) b.classList.add('incorrect');
+    });
+    fb.className = 'feedback show ' + (correct ? 'good' : 'bad');
+    fb.textContent = correct ? '✓ Chính xác!' : `✗ Chưa đúng. Đáp án: "${item.answer}"`;
+  });
+  return correctCount;
+}
+// ---------- RENDER SECTION 4 (word ordering) ----------
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function renderOrdering(containerId, data, stateKey){
+  const container = document.getElementById(containerId);
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'q';
+    const label = document.createElement('div');
+    label.className = 'qtext';
+    label.textContent = `${i+1}. Sắp xếp thành câu đúng:`;
+    div.appendChild(label);
+    const answerZone = document.createElement('div');
+    answerZone.className = 'order-answer';
+    const poolZone = document.createElement('div');
+    poolZone.className = 'order-pool';
+    const shuffled = shuffle(item.words);
+    let currentOrder = [];
+    function renderPool(){
+      poolZone.innerHTML = '';
+      // show remaining words not yet placed in the answer (handles duplicate words correctly)
+      const used = currentOrder.slice();
+      shuffled.forEach(word => {
+        const usedIdx = used.indexOf(word);
+        if(usedIdx > -1){ used.splice(usedIdx,1); return; }
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = word;
+        chip.addEventListener('click', () => {
+          currentOrder.push(word);
+          state[stateKey][i] = currentOrder.join(' ');
+          updateProgress();
+          renderPool();
+          renderAnswer();
+        });
+        poolZone.appendChild(chip);
+      });
+    }
+    function renderAnswer(){
+      answerZone.innerHTML = '';
+      currentOrder.forEach((word, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = word;
+        chip.title = 'Bấm để bỏ từ này';
+        chip.addEventListener('click', () => {
+          currentOrder.splice(idx, 1);
+          state[stateKey][i] = currentOrder.join(' ');
+          updateProgress();
+          renderPool();
+          renderAnswer();
+        });
+        answerZone.appendChild(chip);
+      });
+    }
+    renderPool();
+    renderAnswer();
+    div.appendChild(answerZone);
+    div.appendChild(poolZone);
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    fb.id = `${stateKey}-fb-${i}`;
+    div.appendChild(fb);
+    container.appendChild(div);
+  });
+}
+renderOrdering('s4-questions', section4, 's4');
+function checkOrdering(data, stateKey){
+  let correctCount = 0;
+  data.forEach((item, i) => {
+    const fb = document.getElementById(`${stateKey}-fb-${i}`);
+    const userAnswer = (state[stateKey][i] || "").trim();
+    const correct = userAnswer === item.answer;
+    if(correct) correctCount++;
+    fb.className = 'feedback show ' + (correct ? 'good' : 'bad');
+    fb.textContent = correct ? '✓ Chính xác!' : `✗ Chưa đúng. Đáp án: "${item.answer}."`;
+  });
+  return correctCount;
+}
+// ---------- SEND RESULT (hạ tầng dùng chung) ----------
+function sendResult(payload){
+  const statusEl = document.getElementById('send-status');
+  const submitBtn = document.getElementById('check-all-btn');
+  statusEl.textContent = 'Đang gửi kết quả...';
+  statusEl.className = 'pending';
+  submitBtn.disabled = true;
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    statusEl.textContent = 'Đã gửi kết quả về hệ thống.';
+    statusEl.className = 'ok';
+  }).catch((err) => {
+    statusEl.textContent = 'Gửi kết quả thất bại (kiểm tra kết nối mạng): ' + err.message;
+    statusEl.className = 'err';
+  }).finally(() => {
+    submitBtn.disabled = false;
+  });
+}
+// ---------- CHECK ALL / SUBMIT ----------
+document.getElementById('check-all-btn').addEventListener('click', () => {
+  const nameEl = document.getElementById('stuName');
+  const classEl = document.getElementById('stuClass');
+  const schoolEl = document.getElementById('stuSchool');
+  nameEl.classList.remove('required-missing');
+  classEl.classList.remove('required-missing');
+  const name = nameEl.value.trim();
+  const stuClass = classEl.value.trim();
+  const school = schoolEl.value.trim();
+  let missing = false;
+  if(!name){ nameEl.classList.add('required-missing'); missing = true; }
+  if(!stuClass){ classEl.classList.add('required-missing'); missing = true; }
+  if(missing){
+    alert('Vui lòng điền Họ và tên và Lớp trước khi nộp bài.');
+    if(!name){ nameEl.focus(); } else { classEl.focus(); }
+    return;
+  }
+
+  let total = 0;
+  total += checkFillIn(section1, 's1');
+  total += checkFillIn(section2, 's2');
+  total += checkMC(section3, 's3');
+  total += checkOrdering(section4, 's4');
+  total += checkMC(section5, 's5');
+  const panel = document.getElementById('score-panel');
+  panel.classList.add('show');
+  document.getElementById('score-big').textContent = `${total}/40`;
+  let msg;
+  if(total === 40) msg = 'Xuất sắc! Bạn đã nắm vững toàn bộ 5 dạng bài.';
+  else if(total >= 30) msg = 'Rất tốt! Xem lại vài câu sai để hoàn thiện hơn.';
+  else if(total >= 20) msg = 'Khá ổn, nhưng cần luyện tập thêm một số phần.';
+  else msg = 'Hãy xem lại lý thuyết và làm lại nhé, đừng nản!';
+  document.getElementById('score-msg').textContent = msg;
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+
+  const score10 = (total/40*10).toFixed(1);
+  sendResult({
+    className: CLASS_LABEL,
+    testName: TEST_NAME,
+    school: school,
+    studentClass: stuClass,
+    name: name,
+    correct: total,
+    total: 40,
+    score10: score10,
+    timestamp: new Date().toISOString()
+  });
+});
+document.getElementById('reset-btn').addEventListener('click', () => {
+  location.reload();
+});
+updateProgress();
+</script>
+</body>
+</html>
